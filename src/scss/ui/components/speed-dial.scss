@@ -1793,6 +1793,108 @@
             max-block-size: 94vh;
         }
     }
+
+    /*
+     * WHY: WallpaperComposer reuses the ShortcutEditor dialog shell (same tokens, top
+     * layer) but hosts an interactive stage: drag = position, pinch/wheel/slider = scale.
+     * The stage is a CSS container so the `ui-canvas` cqi/cqb sizes track it 1:1.
+     */
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__form {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        inline-size: min(100%, 640px);
+    }
+
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__body {
+        display: grid;
+        gap: 0.75rem;
+        padding: 0.9rem 1rem;
+        min-block-size: 0;
+        overflow: auto;
+        place-items: center;
+    }
+
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__stage {
+        position: relative;
+        overflow: hidden;
+        border-radius: 14px;
+        border: 1px solid var(--sd-editor-border);
+        background:
+            linear-gradient(45deg, color-mix(in oklab, var(--sd-editor-field-bg) 40%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in oklab, var(--sd-editor-field-bg) 40%, transparent) 75%) 0 0 / 18px 18px,
+            linear-gradient(45deg, color-mix(in oklab, var(--sd-editor-field-bg) 40%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in oklab, var(--sd-editor-field-bg) 40%, transparent) 75%) 9px 9px / 18px 18px,
+            color-mix(in oklab, var(--sd-editor-seed), 850);
+        touch-action: none;
+        cursor: grab;
+        container-type: size;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__stage:active {
+        cursor: grabbing;
+    }
+
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__canvas {
+        position: absolute;
+        inset: 0;
+        inline-size: min(100cqi, 100dvi);
+        block-size: min(100cqb, 100dvb);
+        pointer-events: none;
+    }
+
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__hint {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-start: 0.5rem;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        font-size: 0.78rem;
+        color: var(--sd-editor-muted);
+        text-align: center;
+    }
+
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__controls {
+        display: grid;
+        gap: 0.4rem;
+        inline-size: 100%;
+    }
+
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__slider-row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__slider-label {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--sd-editor-muted);
+        user-select: none;
+    }
+
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__slider-row output {
+        font-size: 0.84rem;
+        font-variant-numeric: tabular-nums;
+        color: var(--sd-editor-ink);
+        min-inline-size: 3.2rem;
+        text-align: end;
+    }
+
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__slider-row input[type="range"] {
+        inline-size: 100%;
+        min-inline-size: 0;
+        accent-color: var(--sd-editor-accent);
+        cursor: pointer;
+    }
+
+    .speed-dial-editor.wallpaper-composer .wallpaper-composer__note {
+        margin: 0;
+        font-size: 0.76rem;
+        color: var(--sd-editor-muted);
+        text-align: center;
+        user-select: none;
+    }
 }
 
 @layer components {
@@ -2035,6 +2137,29 @@
     inline-size: 1.25rem !important;
     block-size: 1.25rem !important;
     pointer-events: none !important;
+}
+
+/* WHY: dialog is a full-viewport host (Cap cannot center a shrink-wrapped <dialog>). */
+.speed-dial-editor.wallpaper-composer,
+.speed-dial-editor.wallpaper-composer .wallpaper-composer__form,
+.speed-dial-editor.wallpaper-composer .wallpaper-composer__stage {
+    pointer-events: auto !important;
+}
+
+/* WHY: ui-canvas sets inline styles at init; the preview must exactly fill the stage. */
+.speed-dial-editor.wallpaper-composer .wallpaper-composer__stage canvas {
+    inline-size: 100% !important;
+    block-size: 100% !important;
+    max-inline-size: none !important;
+    max-block-size: none !important;
+    inset: 0 !important;
+    touch-action: none !important;
+}
+
+/* WHY: ui-canvas sets inline styles at init; the preview must exactly fill the stage. */
+.speed-dial-editor.wallpaper-composer .wallpaper-composer__stage {
+    container-type: size !important;
+    overflow: hidden !important;
 }
 
 /* WHY: dialog is a full-viewport host (Cap cannot center a shrink-wrapped <dialog>). */
