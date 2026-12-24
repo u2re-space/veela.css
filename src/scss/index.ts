@@ -43,7 +43,7 @@ let _loadedVariant: VeelaVariant | null = null;
 // ============================================================================
 
 import { loadBasicStyles } from "./basic/index";
-import { loadAdvancedStyles } from "./theme/loader";
+import { loadAdvancedStyles } from "./design/loader";
 
 // ============================================================================
 // UNIFIED LOADER

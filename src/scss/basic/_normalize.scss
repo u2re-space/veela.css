@@ -5,7 +5,7 @@
  * Reason for changes: Basic consumes the canonical core token emitter.
  */
 @use "./shared" as *;
-@use "../core/tokens";
+@use "../lib/tokens";
 @use "../layers";
 
 @layer base {

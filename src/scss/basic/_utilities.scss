@@ -1,5 +1,5 @@
-@use "../core/mixins" as *;
-@use "../core/functions" as cfg;
+@use "../lib/mixins" as *;
+@use "../lib/functions" as cfg;
 @use "./layout" as ux;
 @use "../interact/position" as *;
 @use "../interact/ps-anchor" as *;

@@ -2,10 +2,10 @@
  * FIND:veela-scss
  * TAG:veela
  * WHY: One style library. Trees: core (tokens/mixins), basic (normalize),
- * interact (via core/interact), ui (chrome; also fl.ui/styles/ui symlink).
+ * interact (via lib/interact), ui (chrome; also fl.ui/styles/ui symlink).
  * Do not @forward ./ui here — vl-basic must stay a small foundation bundle.
  */
-@forward "./core";
+@forward "./lib";
 @forward "./basic" hide
     aspect-ratio,
     breakpoint,

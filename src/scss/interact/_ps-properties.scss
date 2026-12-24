@@ -2,7 +2,7 @@
 // POINTER/SCROLL PROPERTIES
 // Additional properties for interactive/draggable elements
 // NOTE: Core properties (--drag-x, --drag-y, --resize-x, --resize-y, --z-index)
-//       are defined in lib/design/core/_properties.scss
+//       are defined in lib/design/lib/_properties.scss
 // =============================================================================
 
 @mixin xy-props($prefix, $x-suffix, $y-suffix, $x-value, $y-value, $syntax, $inherits: true) {
