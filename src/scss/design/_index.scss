@@ -1,3 +1,11 @@
+/*
+ * Filename: index.scss
+ * FullPath: modules/projects/veela.css/src/scss/theme/index.scss
+ * Reason for changes: Curated opt-in theme entry-point during the Veela merge.
+ */
+
+@use "../layers";
+@use "./effects";
 @use "./keyframes" as *;
 @use "./wavy-runtime" as *;
 @use "./shapes" as *;
