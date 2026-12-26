@@ -596,7 +596,7 @@ $selectors: $md-roots;
 
         --font-family: "Roboto", ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
         --font-family-base: var(--font-family);
-        --font-family-mono: "Roboto Mono", "SF Mono", Monaco, Inconsolata, "Fira Code", monospace;
+        --font-family-mono: "Fira Code", "Fira Mono", "JetBrains Mono", "Cascadia Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Roboto Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
         --font-sans: var(--font-family);
         --font-mono: var(--font-family-mono);
 
