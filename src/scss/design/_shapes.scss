@@ -22,7 +22,7 @@
 
         // WHY: per-shape `--border-radius` (circle 50%, squircle 28%) was ignored — hardcoded 1.5rem won.
         border-radius: var(--border-radius, 1.5rem);
-        //clip-path: var(--clip-path, none);
+        clip-path: var(--clip-path, none);
         z-index: 1;
 
         // Interaction
@@ -68,6 +68,14 @@
             aspect-ratio: 1 / 1 !important;
             pointer-events: auto;
             touch-action: none;
+            border-radius: var(--border-radius, 1.5rem);
+            clip-path: var(--clip-path, none);
+        }
+
+        &[data-shape="shapeless"],
+        &[data-shape="none"] {
+            --border-radius: 0;
+            --clip-path: none;
         }
 
         // ─────────────────────────────────────────────────────────────────────────
@@ -248,13 +256,8 @@
 
         //
         &[data-shape="tear"] {
-            --border-radius: 50cqmin 50cqmin 5rem 50cqmin;
+            --border-radius: 50% 50% 12% 50%;
             --clip-path: none;
-
-            border-start-start-radius: 50cqmin;
-            border-start-end-radius: 50cqmin;
-            border-end-start-radius: 50cqmin;
-            border-end-end-radius: 5rem;
         }
 
         // ─────────────────────────────────────────────────────────────────────────
