@@ -122,8 +122,12 @@ $selectors: $md-roots;
          * Neutrals from --base-color ← --color-primary; semantics keep own seeds.
          */
         --color-primary: light-dark(#2e3a64, #91b6e3);
-        --base-color-light: color-mix(in oklab, var(--color-primary) 82%, white);
-        --base-color-dark: color-mix(in oklab, var(--color-primary) 86%, black);
+        --base-color-light: color-mix(
+            in oklab,
+            var(--color-primary) var(--u2-base-light-weight, 82%),
+            white
+        );
+        --base-color-dark: var(--color-primary);
         --base-color: light-dark(var(--base-color-dark), var(--base-color-light));
         --base-color-neutralized: color-mix(in oklab, var(--base-color) 60%, gray);
         /* WHY: wallpaper paper (achromatic L) + ink over the photo — JS (WallpaperTheme) overwrites. */
@@ -371,9 +375,17 @@ $selectors: $md-roots;
  * Index scale: 0 white ← 550 seed → 1000 black. Seeds stay writable by WallpaperTheme.
  */
 @mixin -theme-seed-bridge {
-    /* Adaptive wallpaper/Material seed: dark theme gets a lighter base, light theme a slightly darker one. */
-    --base-color-light: color-mix(in oklab, var(--color-primary) 82%, white);
-    --base-color-dark: color-mix(in oklab, var(--color-primary) 86%, black);
+    /*
+     * Adaptive wallpaper seed: only the dark theme lightens the base; light themes
+     * use the wallpaper seed as-is (no darker correction). Material You is already
+     * balanced and sets the lighten weight to 100%.
+     */
+    --base-color-light: color-mix(
+        in oklab,
+        var(--color-primary) var(--u2-base-light-weight, 82%),
+        white
+    );
+    --base-color-dark: var(--color-primary);
     --base-color: var(--base-color-dark);
     --base-color-neutralized: color-mix(in oklab, var(--base-color) 60%, gray);
     /* WHY: CSS fallback only — WallpaperTheme inline hex wins for photo paper/ink. */
@@ -878,6 +890,15 @@ $selectors: $md-roots;
     :root[data-scheme="auto"]:not([data-theme="light"]):not([data-theme="dark"]),
     :root[data-scheme="system"]:not([data-theme="light"]):not([data-theme="dark"]) {
         color-scheme: light dark;
+    }
+
+    /*
+     * WHY: "From Material You" accent is already balanced; do not shift it
+     * lighter/darker via the wallpaper adaptive base-color mix.
+     */
+    :root[data-base-source="material-you"],
+    :root[data-color-source="material-you"] {
+        --u2-base-light-weight: 100%;
     }
 
     @media (prefers-reduced-motion: reduce) {
