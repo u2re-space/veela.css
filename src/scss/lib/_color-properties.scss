@@ -28,6 +28,18 @@
     initial-value: #5a9ec8;
 }
 
+@property --base-color-light {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #7ab3d8;
+}
+
+@property --base-color-dark {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #447a9e;
+}
+
 @property --wallpaper-underlying-color {
     syntax: "<color>";
     inherits: true;

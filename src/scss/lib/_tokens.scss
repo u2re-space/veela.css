@@ -122,7 +122,9 @@ $selectors: $md-roots;
          * Neutrals from --base-color ← --color-primary; semantics keep own seeds.
          */
         --color-primary: light-dark(#2e3a64, #91b6e3);
-        --base-color: var(--color-primary);
+        --base-color-light: color-mix(in oklab, var(--color-primary) 82%, white);
+        --base-color-dark: color-mix(in oklab, var(--color-primary) 86%, black);
+        --base-color: light-dark(var(--base-color-dark), var(--base-color-light));
         --base-color-neutralized: color-mix(in oklab, var(--base-color) 60%, gray);
         /* WHY: wallpaper paper (achromatic L) + ink over the photo — JS (WallpaperTheme) overwrites. */
         --wallpaper-underlying-color: --u2-color-mod(var(--base-color-neutralized), 940);
@@ -369,7 +371,10 @@ $selectors: $md-roots;
  * Index scale: 0 white ← 550 seed → 1000 black. Seeds stay writable by WallpaperTheme.
  */
 @mixin -theme-seed-bridge {
-    --base-color: var(--color-primary);
+    /* Adaptive wallpaper/Material seed: dark theme gets a lighter base, light theme a slightly darker one. */
+    --base-color-light: color-mix(in oklab, var(--color-primary) 82%, white);
+    --base-color-dark: color-mix(in oklab, var(--color-primary) 86%, black);
+    --base-color: var(--base-color-dark);
     --base-color-neutralized: color-mix(in oklab, var(--base-color) 60%, gray);
     /* WHY: CSS fallback only — WallpaperTheme inline hex wins for photo paper/ink. */
     --wallpaper-underlying-color: --u2-color-mod(var(--base-color-neutralized), 940);
@@ -406,6 +411,7 @@ $selectors: $md-roots;
 /** Light surfaces — always light chrome; hue from --base-color / wallpaper. */
 @mixin -theme-light {
     @include -theme-seed-bridge;
+    --base-color: var(--base-color-dark);
     --base-color-neutral: color-mix(in oklab, var(--base-color) 60%, gray);
     --color-on-primary: --u2-color-mod(var(--base-color), 40);
     --color-secondary: --u2-color-mod(var(--base-color), 420);
@@ -440,6 +446,7 @@ $selectors: $md-roots;
 /** Dark surfaces — always dark chrome; hue from --base-color / wallpaper. */
 @mixin -theme-dark {
     @include -theme-seed-bridge;
+    --base-color: var(--base-color-light);
     --base-color-neutral: color-mix(in oklab, var(--base-color) 60%, gray);
     --color-on-primary: --u2-color-mod(var(--base-color), 920);
     --color-secondary: --u2-color-mod(var(--base-color), 680);
