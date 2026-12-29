@@ -122,13 +122,9 @@ $selectors: $md-roots;
          * Neutrals from --base-color ← --color-primary; semantics keep own seeds.
          */
         --color-primary: light-dark(#2e3a64, #91b6e3);
-        --base-color-light: color-mix(
-            in oklab,
-            var(--color-primary) var(--u2-base-light-weight, 82%),
-            white
-        );
-        --base-color-dark: var(--color-primary);
-        --base-color: light-dark(var(--base-color-dark), var(--base-color-light));
+        --base-color-light: oklch(from var(--color-primary) clamp(0.09, l, 1) clamp(0.001, c, 0.55) h);
+        --base-color-dark: oklch(from var(--color-primary) clamp(0.001, l, 0.999) clamp(0.001, c, 0.6) h);
+        --base-color: light-dark(var(--base-color-light), var(--base-color-dark));
         --base-color-neutralized: color-mix(in oklab, var(--base-color) 60%, gray);
         /* WHY: wallpaper paper (achromatic L) + ink over the photo — JS (WallpaperTheme) overwrites. */
         --wallpaper-underlying-color: --u2-color-mod(var(--base-color-neutralized), 940);
@@ -380,13 +376,14 @@ $selectors: $md-roots;
      * use the wallpaper seed as-is (no darker correction). Material You is already
      * balanced and sets the lighten weight to 100%.
      */
-    --base-color-light: color-mix(
+    /*--base-color-light: color-mix(
         in oklab,
         var(--color-primary) var(--u2-base-light-weight, 82%),
         white
-    );
-    --base-color-dark: var(--color-primary);
-    --base-color: var(--base-color-dark);
+    );*/
+    --base-color-light: oklch(from var(--color-primary) clamp(0.09, l, 1) clamp(0.001, c, 0.55) h);
+    --base-color-dark: oklch(from var(--color-primary) clamp(0.001, l, 0.999) clamp(0.001, c, 0.6) h);
+    --base-color: light-dark(var(--base-color-dark), var(--base-color-light));
     --base-color-neutralized: color-mix(in oklab, var(--base-color) 60%, gray);
     /* WHY: CSS fallback only — WallpaperTheme inline hex wins for photo paper/ink. */
     --wallpaper-underlying-color: --u2-color-mod(var(--base-color-neutralized), 940);
@@ -423,7 +420,7 @@ $selectors: $md-roots;
 /** Light surfaces — always light chrome; hue from --base-color / wallpaper. */
 @mixin -theme-light {
     @include -theme-seed-bridge;
-    --base-color: var(--base-color-dark);
+    --base-color: var(--base-color-light);
     --base-color-neutral: color-mix(in oklab, var(--base-color) 60%, gray);
     --color-on-primary: --u2-color-mod(var(--base-color), 40);
     --color-secondary: --u2-color-mod(var(--base-color), 420);
@@ -458,7 +455,7 @@ $selectors: $md-roots;
 /** Dark surfaces — always dark chrome; hue from --base-color / wallpaper. */
 @mixin -theme-dark {
     @include -theme-seed-bridge;
-    --base-color: var(--base-color-light);
+    --base-color: light-dark(var(--base-color-light), var(--base-color-dark));
     --base-color-neutral: color-mix(in oklab, var(--base-color) 60%, gray);
     --color-on-primary: --u2-color-mod(var(--base-color), 920);
     --color-secondary: --u2-color-mod(var(--base-color), 680);
