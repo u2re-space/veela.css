@@ -122,8 +122,8 @@ $selectors: $md-roots;
          * Neutrals from --base-color ← --color-primary; semantics keep own seeds.
          */
         --color-primary: light-dark(#2e3a64, #91b6e3);
-        --base-color-light: oklch(from var(--color-primary) clamp(0.09, l, 1) clamp(0.001, c, 0.55) h);
-        --base-color-dark: oklch(from var(--color-primary) clamp(0.001, l, 0.999) clamp(0.001, c, 0.6) h);
+        --base-color-light: oklch(from var(--color-primary) clamp(0.09, l, 1.1) clamp(0.001, c, 0.55) h);
+        --base-color-dark: oklch(from var(--color-primary) clamp(0.001, l, 1.1) clamp(0.001, c, 0.6) h);
         --base-color: light-dark(var(--base-color-light), var(--base-color-dark));
         --base-color-neutralized: color-mix(in oklab, var(--base-color) 60%, gray);
         /* WHY: wallpaper paper (achromatic L) + ink over the photo — JS (WallpaperTheme) overwrites. */
@@ -381,8 +381,8 @@ $selectors: $md-roots;
         var(--color-primary) var(--u2-base-light-weight, 82%),
         white
     );*/
-    --base-color-light: oklch(from var(--color-primary) clamp(0.09, l, 1) clamp(0.001, c, 0.55) h);
-    --base-color-dark: oklch(from var(--color-primary) clamp(0.001, l, 0.999) clamp(0.001, c, 0.6) h);
+    --base-color-light: oklch(from var(--color-primary) clamp(0.09, l, 1.1) clamp(0.001, c, 0.55) h);
+    --base-color-dark: oklch(from var(--color-primary) clamp(0.001, l, 1.1) clamp(0.001, c, 0.6) h);
     --base-color: light-dark(var(--base-color-dark), var(--base-color-light));
     --base-color-neutralized: color-mix(in oklab, var(--base-color) 60%, gray);
     /* WHY: CSS fallback only — WallpaperTheme inline hex wins for photo paper/ink. */
